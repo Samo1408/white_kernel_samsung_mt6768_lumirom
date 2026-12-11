@@ -66,7 +66,7 @@ cat "$OUT/clang-version.txt" "$OUT/lld-version.txt" >> "$OUT/toolchain-source.tx
 "$ROOT/scripts/kconfig/merge_config.sh" -m -O "$OUT" \
   "$ROOT/arch/arm64/configs/mt6768_slm_defconfig" \
   "$ROOT/arch/arm64/configs/m32.config" \
-  "$ROOT/arch/arm64/configs/battery.config" \
+  "$ROOT/arch/arm64/configs/battery.config"
  # "$ROOT/arch/arm64/configs/ksu-a325n-common.config" \
  # "$ROOT/arch/arm64/configs/a325n-release.config"
 
