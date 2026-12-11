@@ -68,7 +68,7 @@ cat "$OUT/clang-version.txt" "$OUT/lld-version.txt" >> "$OUT/toolchain-source.tx
   "$ROOT/arch/arm64/configs/m32.config" \
   "$ROOT/arch/arm64/configs/battery.config" \
  # "$ROOT/arch/arm64/configs/ksu-a325n-common.config" \
-  "$ROOT/arch/arm64/configs/a325n-release.config"
+ # "$ROOT/arch/arm64/configs/a325n-release.config"
 
 make -C "$ROOT" O="$OUT" olddefconfig
 # The embedded preinit runner uses these target headers. Install them before
