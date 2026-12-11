@@ -78,29 +78,7 @@ jobs:
           echo "toolchain=$toolchain" >> "$GITHUB_OUTPUT"
           echo "$toolchain/bin" >> "$GITHUB_PATH"
 
-      - name: Clone pinned upstream AnyKernel3
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          parent="$(mktemp -d "$RUNNER_TEMP/AnyKernel3-A325N.XXXXXX")"
-          ak3="$parent/repository"
-
-          git clone --filter=blob:none "$ANYKERNEL_REPO" "$ak3"
-          git -C "$ak3" checkout --detach "$ANYKERNEL_COMMIT"
-
-          resolved="$(git -C "$ak3" rev-parse HEAD)"
-          if [ "$resolved" != "$ANYKERNEL_COMMIT" ]; then
-            echo "::error::Unexpected AnyKernel3 commit: $resolved"
-            exit 1
-          fi
-
-          test -s "$GITHUB_WORKSPACE/anykernel/m32_anykernel.sh"
-
-          echo "AK3_DIR=$ak3" >> "$GITHUB_ENV"
-          echo "ANYKERNEL_RESOLVED_COMMIT=$resolved" >> "$GITHUB_ENV"
-      
-      
+        
       - name: Build kernel
         shell: bash
         run: |
